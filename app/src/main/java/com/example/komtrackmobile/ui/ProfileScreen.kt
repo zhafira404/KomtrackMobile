@@ -54,7 +54,7 @@ fun ProfileScreen(
         )
     }
 
-    // 2. POPUP HAPUS AKUN (Yang kamu minta)
+    // 2. POPUP HAPUS AKUN
     if (showDeleteDialog) {
         AlertDialog(
             onDismissRequest = { showDeleteDialog = false },

@@ -10,7 +10,6 @@ data class UserLeaderboardDTO(
     val jabatan: String,
     val divisi: String,
 
-    // Ini field paling penting untuk Leaderboard
     @SerializedName("totalPoin")
     val totalPoin: Int
 )

@@ -24,7 +24,7 @@ import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-// PERHATIKAN: Ubah (Int) -> Unit menjadi (Long) -> Unit
+
 fun AdminDashboardScreen(onBack: () -> Unit, onUserClick: (Long) -> Unit) {
     val context = LocalContext.current
     val tokenManager = TokenManager(context)
@@ -33,7 +33,7 @@ fun AdminDashboardScreen(onBack: () -> Unit, onUserClick: (Long) -> Unit) {
     var userList by remember { mutableStateOf<List<UserLeaderboardDTO>>(emptyList()) }
     var isLoading by remember { mutableStateOf(true) }
 
-    // Search State (Saya kembalikan fitur Search yang tadi sudah kita buat biar gak hilang)
+
     var searchQuery by remember { mutableStateOf("") }
     var searchJob: Job? = null
 
@@ -66,7 +66,7 @@ fun AdminDashboardScreen(onBack: () -> Unit, onUserClick: (Long) -> Unit) {
         topBar = { TopAppBar(title = { Text("Monitoring Keaktifan") }, navigationIcon = { IconButton(onClick = onBack) { Icon(Icons.Default.ArrowBack, null) } }) }
     ) { inner ->
         Column(modifier = Modifier.padding(inner).padding(16.dp)) {
-            // SEARCH BAR (Jangan lupa fitur ini!)
+
             androidx.compose.material3.OutlinedTextField(
                 value = searchQuery,
                 onValueChange = {
@@ -82,7 +82,7 @@ fun AdminDashboardScreen(onBack: () -> Unit, onUserClick: (Long) -> Unit) {
                 Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
             } else {
                 if (userList.isNotEmpty()) {
-                    // Tampilkan MVP kalau tidak sedang search
+
                     if (searchQuery.isEmpty()) {
                         Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer), modifier = Modifier.fillMaxWidth().padding(bottom = 16.dp)) {
                             Column(modifier = Modifier.padding(16.dp)) {
@@ -97,7 +97,7 @@ fun AdminDashboardScreen(onBack: () -> Unit, onUserClick: (Long) -> Unit) {
 
                     LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         itemsIndexed(userList) { index, user ->
-                            // user.id sekarang Long, dan onUserClick sekarang terima Long. COCOK! ✅
+
                             UserItem(index + 1, user, onClick = { onUserClick(user.id) })
                         }
                     }

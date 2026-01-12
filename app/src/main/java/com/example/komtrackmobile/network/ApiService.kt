@@ -54,11 +54,11 @@ interface ApiService {
     @PUT("api/announcements/{id}")
     suspend fun updateAnnouncement(@Header("Authorization") token: String, @Path("id") id: Int, @Body request: AnnouncementRequest): ResponseBody
 
-    // [INI YANG TADI HILANG]
+
     @DELETE("api/announcements/{id}")
     suspend fun deleteAnnouncement(@Header("Authorization") token: String, @Path("id") id: Int): ResponseBody
 
-    // --- KEGIATAN ---
+
     @GET("api/kegiatan")
     suspend fun getAllKegiatan(@Header("Authorization") token: String): List<Kegiatan>
 

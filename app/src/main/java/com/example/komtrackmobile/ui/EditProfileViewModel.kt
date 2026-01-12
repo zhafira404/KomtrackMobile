@@ -29,7 +29,7 @@ class EditProfileViewModel : ViewModel() {
 
     private val apiService = RetrofitClient.instance
 
-    // --- 1. LOAD PROFIL (Agar Form Terisi Data Lama) ---
+    // --- 1. LOAD PROFIL  ---
     fun loadCurrentProfile(token: String) {
         viewModelScope.launch {
             try {
@@ -43,12 +43,12 @@ class EditProfileViewModel : ViewModel() {
         }
     }
 
-    // --- 2. UPDATE PROFILE (Sesuai Data Class EditProfileRequest Kamu) ---
+    // --- 2. UPDATE PROFILE  ---
     fun updateProfile(token: String, namaLengkap: String, jabatan: String, divisi: String) {
         viewModelScope.launch {
             _uiState.value = EditProfileUiState.Loading
             try {
-                // Membuat object request sesuai struktur Data Class kamu
+
                 val request = EditProfileRequest(
                     namaLengkap = namaLengkap,
                     jabatan = jabatan,
@@ -66,9 +66,9 @@ class EditProfileViewModel : ViewModel() {
         }
     }
 
-    // --- 3. GANTI PASSWORD (Sesuai Data Class ChangePasswordRequest Kamu) ---
+    // --- 3. GANTI PASSWORD  ---
     fun changePassword(token: String, oldPass: String, newPass: String, confirmPass: String) {
-        // Validasi password baru harus sama dengan konfirmasi
+
         if (newPass != confirmPass) {
             _uiState.value = EditProfileUiState.Error("Konfirmasi password tidak cocok")
             return
@@ -77,7 +77,7 @@ class EditProfileViewModel : ViewModel() {
         viewModelScope.launch {
             _uiState.value = EditProfileUiState.Loading
             try {
-                // Membuat object request sesuai struktur Data Class kamu
+
                 val request = ChangePasswordRequest(
                     oldPassword = oldPass,
                     newPassword = newPass
@@ -94,7 +94,7 @@ class EditProfileViewModel : ViewModel() {
         }
     }
 
-    // Fungsi untuk mereset status (misal setelah sukses update dan kembali ke halaman sebelumnya)
+
     fun resetState() {
         _uiState.value = EditProfileUiState.Idle
     }

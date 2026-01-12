@@ -18,11 +18,11 @@ import androidx.lifecycle.viewModelScope
 import com.example.komtrackmobile.data.ChangePasswordRequest
 import com.example.komtrackmobile.network.RetrofitClient
 import com.example.komtrackmobile.ui.components.AlertType
-import com.example.komtrackmobile.ui.components.SweetAlert // Pastikan ini ter-import
+import com.example.komtrackmobile.ui.components.SweetAlert
 import com.example.komtrackmobile.utils.TokenManager
 import kotlinx.coroutines.launch
 
-// VIEWMODEL KHUSUS PASSWORD
+
 class ChangePasswordViewModel(application: android.app.Application) : AndroidViewModel(application) {
     private val tokenManager = TokenManager(application.applicationContext)
     var isLoading by mutableStateOf(false)
@@ -34,7 +34,7 @@ class ChangePasswordViewModel(application: android.app.Application) : AndroidVie
             if (token != null) {
                 try {
                     val req = ChangePasswordRequest(oldPass, newPass)
-                    // Request ke backend (sekarang return ResponseBody, aman!)
+
                     RetrofitClient.instance.changePassword("Bearer $token", req)
                     onSuccess()
                 } catch (e: Exception) {
@@ -47,7 +47,7 @@ class ChangePasswordViewModel(application: android.app.Application) : AndroidVie
     }
 }
 
-// UI SCREEN
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ChangePasswordScreen(onBack: () -> Unit) {
@@ -64,7 +64,7 @@ fun ChangePasswordScreen(onBack: () -> Unit) {
     var alertMessage by remember { mutableStateOf("") }
     var alertType by remember { mutableStateOf(AlertType.SUCCESS) }
 
-    // --- KOMPONEN POPUP ---
+
     SweetAlert(
         show = showAlert,
         title = alertTitle,
@@ -73,7 +73,7 @@ fun ChangePasswordScreen(onBack: () -> Unit) {
         onDismiss = { showAlert = false },
         onConfirm = {
             showAlert = false
-            // Kalau sukses, balik ke halaman sebelumnya saat tombol OK ditekan
+
             if (alertType == AlertType.SUCCESS) {
                 onBack()
             }
@@ -148,7 +148,7 @@ fun ChangePasswordScreen(onBack: () -> Unit) {
 
             Button(
                 onClick = {
-                    // Validasi Frontend Sederhana
+
                     if (newPass != confirmPass) {
                         alertTitle = "Ups!"
                         alertMessage = "Konfirmasi password tidak cocok."
@@ -160,7 +160,7 @@ fun ChangePasswordScreen(onBack: () -> Unit) {
                         alertType = AlertType.WARNING
                         showAlert = true
                     } else {
-                        // Panggil ViewModel
+
                         viewModel.changePassword(
                             oldPass, newPass,
                             onSuccess = {

@@ -10,7 +10,7 @@ data class Kegiatan(
     val lokasi: String,
     val poin: Int,
 
-    // TAMBAHAN: Kode Unik Absen (nullable biar aman kalau data lama gak punya)
+
     @SerializedName("kodeValidasi")
-    val kodeValidasi: String? = "KOMNET$id" // Default kalau null
+    val kodeValidasi: String? = "KOMNET$id"
 )

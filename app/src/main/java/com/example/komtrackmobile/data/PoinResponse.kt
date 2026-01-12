@@ -12,7 +12,7 @@ data class PoinResponse(
     @SerializedName("totalPoin")
     val totalPoin: Int = 0,
 
-    // Tambahan untuk role, jika backend mengirimnya di sini
+
     @SerializedName("role")
     val role: String? = "ROLE_ANGGOTA"
 )

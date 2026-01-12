@@ -98,7 +98,7 @@ class DetailViewModel(application: Application) : AndroidViewModel(application) 
         }
     }
 
-    // --- [FUNGSI HAPUS YANG DIPERBAIKI] ---
+    // --- [FUNGSI HAPUS ] ---
     fun deleteKegiatan(kegiatanId: Int, onSuccess: () -> Unit, onError: (String) -> Unit) {
         viewModelScope.launch {
             isProcessing = true
@@ -110,17 +110,17 @@ class DetailViewModel(application: Application) : AndroidViewModel(application) 
                     onSuccess()
 
                 } catch (e: EOFException) {
-                    // ERROR 1: Body Kosong -> Anggap Sukses
+
                     Log.d("DetailViewModel", "Hapus Sukses (EOF)")
                     onSuccess()
 
                 } catch (e: HttpException) {
-                    // ERROR 2: Error HTTP (404, 500, dll) -> Ini beneran error
+
                     val errorBody = e.response()?.errorBody()?.string()
                     onError("Gagal menghapus: $errorBody")
 
                 } catch (e: Exception) {
-                    // ERROR 3: JSON Malformed (Masalah Kamu!)
+
                     val msg = e.message ?: ""
 
                     // Cek apakah pesan errornya berisi kata kunci "malformed" atau "JsonReader"
@@ -128,7 +128,6 @@ class DetailViewModel(application: Application) : AndroidViewModel(application) 
                         msg.contains("JsonReader", ignoreCase = true) ||
                         msg.contains("End of input", ignoreCase = true)) {
 
-                        // INI KUNCINYA: Kita anggap SUKSES karena data sebenarnya sudah terhapus di server
                         Log.d("DetailViewModel", "Hapus Sukses (Ignored JSON Error): $msg")
                         onSuccess()
                     } else {

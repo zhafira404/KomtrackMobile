@@ -29,7 +29,6 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.example.komtrackmobile.R
 
-// DATA CLASS SEDERHANA UNTUK GALERI
 data class GalleryItem(
     val id: Int,
     val imageRes: Int,
@@ -43,7 +42,7 @@ data class GalleryItem(
 fun AboutScreen(onBack: () -> Unit) {
     val context = LocalContext.current
 
-    // DATA STATIS (HARDCODE)
+
     val galleryList = remember {
         mutableStateListOf(
             GalleryItem(1, R.drawable.gambar1, "Bootcamp Komnet Series 1 #Alpro", "Belajar bareng Alpro #bootcampasik #beabettercode."),
@@ -77,7 +76,7 @@ fun AboutScreen(onBack: () -> Unit) {
                 .fillMaxSize(),
             contentPadding = PaddingValues(bottom = 24.dp)
         ) {
-            // --- HEADER LOGO & JUDUL ---
+
             item {
                 Column(
                     modifier = Modifier
@@ -106,7 +105,7 @@ fun AboutScreen(onBack: () -> Unit) {
                 }
             }
 
-            // --- DESKRIPSI APLIKASI ---
+
             item {
                 Card(
                     modifier = Modifier
@@ -148,7 +147,7 @@ fun AboutScreen(onBack: () -> Unit) {
                 }
             }
 
-            // --- GALERI KEGIATAN ---
+
             item {
                 Text(
                     text = "Galeri Kegiatan",
@@ -173,7 +172,7 @@ fun AboutScreen(onBack: () -> Unit) {
                 )
             }
 
-            // --- FOOTER CREDIT ---
+
             item {
                 Spacer(modifier = Modifier.height(32.dp))
                 Column(
@@ -198,7 +197,7 @@ fun AboutScreen(onBack: () -> Unit) {
     }
 }
 
-// --- KOMPONEN KARTU GALERI ---
+
 @Composable
 fun GalleryCard(
     item: GalleryItem,
@@ -295,7 +294,7 @@ fun shareContent(context: Context, title: String, desc: String) {
     context.startActivity(shareIntent)
 }
 
-// EXTENSION FUNCTION (Helper)
+
 @Composable
 fun Modifier.noRippleClickable(onClick: () -> Unit): Modifier = this.clickable(
     indication = null,

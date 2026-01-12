@@ -51,7 +51,6 @@ fun ForgotPasswordScreen(
     ) { inner ->
         Column(modifier = Modifier.padding(inner).padding(16.dp)) {
 
-            // Kartu Penjelasan
             Card(
                 colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.6f)),
                 modifier = Modifier.fillMaxWidth()

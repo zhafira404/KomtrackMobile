@@ -28,7 +28,7 @@ class LoginViewModel(application: Application) : AndroidViewModel(application) {
 
         viewModelScope.launch {
             isLoading = true
-            // Simulasi delay dikit biar animasi loading kelihatan keren
+
             delay(1000)
 
             try {
@@ -37,25 +37,22 @@ class LoginViewModel(application: Application) : AndroidViewModel(application) {
 
                 tokenManager.saveToken(response.token)
 
-                // Cek Role
+
                 try {
                     val profile = RetrofitClient.instance.getProfile("Bearer ${response.token}")
 
-                    // --- PERBAIKAN UTAMA DI SINI ---
-                    // profile.role itu "String?" (bisa null)
-                    // saveRole butuh "String" (gak boleh null)
-                    // Jadi kita pakai "?:" artinya "Kalau null, pakai 'ROLE_ANGGOTA'"
+
                     tokenManager.saveRole(profile.role ?: "ROLE_ANGGOTA")
 
                 } catch (e: Exception) {
                     tokenManager.saveRole("ROLE_ANGGOTA")
                 }
 
-                // SUKSES
+
                 onResult(true, "Selamat Datang kembali, ${response.namaLengkap}!")
 
             } catch (e: Exception) {
-                // GAGAL
+
                 onResult(false, "Login Gagal. Cek kembali Email dan Password kamu.")
             } finally {
                 isLoading = false

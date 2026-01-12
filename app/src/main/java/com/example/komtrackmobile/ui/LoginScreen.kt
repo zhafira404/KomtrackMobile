@@ -32,7 +32,7 @@ fun LoginScreen(
     onForgotClick: () -> Unit,
     viewModel: LoginViewModel = viewModel()
 ) {
-    // STATE POPUP
+
     var showAlert by remember { mutableStateOf(false) }
     var alertTitle by remember { mutableStateOf("") }
     var alertMessage by remember { mutableStateOf("") }
@@ -44,16 +44,16 @@ fun LoginScreen(
         onConfirm = { showAlert = false; if (alertType == AlertType.SUCCESS) onLoginSuccess() }
     )
 
-    // Layout Utama (Tanpa Background Sendiri, biar Background Animasi MainActivity terlihat)
+
     Column(
         modifier = Modifier
             .fillMaxSize()
             .padding(24.dp)
-            .verticalScroll(rememberScrollState()), // Bisa discroll kalau layar kecil
+            .verticalScroll(rememberScrollState()),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
     ) {
-        // --- LOGO & JUDUL ---
+
         Image(
             painter = painterResource(id = R.drawable.logokomtrack),
             contentDescription = "Logo",
@@ -66,27 +66,27 @@ fun LoginScreen(
             text = "KOMTRACK",
             style = MaterialTheme.typography.headlineLarge,
             fontWeight = FontWeight.Bold,
-            color = MaterialTheme.colorScheme.primary // Warna Ungu Tema
+            color = MaterialTheme.colorScheme.primary
         )
         Text(
             text = "Monitor Keaktifan Komnet",
             style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.secondary // Warna Lavender
+            color = MaterialTheme.colorScheme.secondary
         )
 
         Spacer(modifier = Modifier.height(32.dp))
 
-        // --- FORM INPUT (KARTU GLASSMORPHISM) ---
+
         Card(
-            // Warna putih semi-transparan biar elegan & animasi belakang kelihatan dikit
+
             colors = CardDefaults.cardColors(containerColor = Color.White.copy(alpha = 0.85f)),
             shape = RoundedCornerShape(24.dp),
-            elevation = CardDefaults.cardElevation(defaultElevation = 0.dp), // Flat biar modern
+            elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
             modifier = Modifier.fillMaxWidth()
         ) {
             Column(modifier = Modifier.padding(24.dp)) {
 
-                // Input Email
+
                 OutlinedTextField(
                     value = viewModel.emailOrNim,
                     onValueChange = { viewModel.emailOrNim = it },
@@ -95,7 +95,7 @@ fun LoginScreen(
                     modifier = Modifier.fillMaxWidth(),
                     shape = RoundedCornerShape(12.dp),
                     singleLine = true,
-                    // Menggunakan warna default tema (Ungu)
+
                     colors = OutlinedTextFieldDefaults.colors(
                         focusedBorderColor = MaterialTheme.colorScheme.primary,
                         focusedLabelColor = MaterialTheme.colorScheme.primary
@@ -104,7 +104,7 @@ fun LoginScreen(
 
                 Spacer(modifier = Modifier.height(16.dp))
 
-                // Input Password
+
                 OutlinedTextField(
                     value = viewModel.password,
                     onValueChange = { viewModel.password = it },
@@ -117,7 +117,7 @@ fun LoginScreen(
                     singleLine = true
                 )
 
-                // Tombol Lupa Password
+
                 Box(modifier = Modifier.fillMaxWidth(), contentAlignment = Alignment.CenterEnd) {
                     TextButton(onClick = onForgotClick) {
                         Text("Lupa Password?", color = MaterialTheme.colorScheme.tertiary, fontWeight = FontWeight.SemiBold)
@@ -126,7 +126,7 @@ fun LoginScreen(
 
                 Spacer(modifier = Modifier.height(16.dp))
 
-                // Tombol Masuk
+
                 Button(
                     onClick = {
                         viewModel.login { success, message ->
@@ -138,7 +138,7 @@ fun LoginScreen(
                     },
                     modifier = Modifier.fillMaxWidth().height(50.dp),
                     shape = RoundedCornerShape(12.dp),
-                    // Warna tombol mengikuti tema (Ungu)
+
                     enabled = !viewModel.isLoading
                 ) {
                     if (viewModel.isLoading) {
@@ -152,7 +152,7 @@ fun LoginScreen(
 
         Spacer(modifier = Modifier.height(24.dp))
 
-        // Link Daftar
+
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text("Belum punya akun? ", color = MaterialTheme.colorScheme.onSurface)
             TextButton(onClick = onRegisterClick) {
@@ -160,6 +160,6 @@ fun LoginScreen(
             }
         }
 
-        Spacer(modifier = Modifier.height(32.dp)) // Spacer bawah biar gak mentok
+        Spacer(modifier = Modifier.height(32.dp))
     }
 }

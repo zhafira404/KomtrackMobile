@@ -34,7 +34,7 @@ fun EditProfileScreen(onBack: () -> Unit) {
         val token = tokenManager.getToken()
         if (token != null) {
             try {
-                // Ambil data user sekarang agar form terisi
+
                 val user = RetrofitClient.instance.getProfile("Bearer $token")
 
                 // Isi ke TextField

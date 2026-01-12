@@ -3,7 +3,7 @@ package com.example.komtrackmobile.data
 import com.google.gson.annotations.SerializedName
 
 data class User(
-    // KITA TANGKAP SEMUA KEMUNGKINAN NAMA ID
+
     @SerializedName("id", alternate = ["user_id", "userId", "id_user"])
     val id: Long,
 

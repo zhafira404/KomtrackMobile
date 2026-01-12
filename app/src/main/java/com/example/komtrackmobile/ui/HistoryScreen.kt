@@ -22,7 +22,7 @@ import com.example.komtrackmobile.network.RetrofitClient
 import com.example.komtrackmobile.utils.TokenManager
 import kotlinx.coroutines.launch
 
-// VIEWMODEL
+
 class HistoryViewModel(application: android.app.Application) : AndroidViewModel(application) {
     private val tokenManager = TokenManager(application.applicationContext)
     var historyList by mutableStateOf<List<Absensi>>(emptyList())

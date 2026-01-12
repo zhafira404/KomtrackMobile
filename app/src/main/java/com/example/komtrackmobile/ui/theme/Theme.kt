@@ -24,7 +24,7 @@ import kotlin.math.PI
 import kotlin.math.cos
 import kotlin.math.sin
 
-// --- SKEMA WARNA (TETAP SAMA) ---
+
 private val DarkColorScheme = darkColorScheme(
     primary = PurplePrimaryDark, secondary = PurpleSecondaryDark, tertiary = PurpleTertiaryDark,
     background = DarkBackground, surface = DarkSurface, surfaceVariant = DarkSurfaceVariant,
@@ -66,18 +66,18 @@ fun KomtrackMobileTheme(
     MaterialTheme(colorScheme = colorScheme, typography = Typography, content = content)
 }
 
-// --- KOMPONEN BARU: ELEGANT LIGHT BOKEH (Pedaran Cahaya Bergerak) ---
+
 @Composable
 fun ElegantLightBokeh() {
     val infiniteTransition = rememberInfiniteTransition(label = "bokehAnim")
 
-    // Animasi Gerakan Lambat Melingkar (Orbit)
+
     val angle by infiniteTransition.animateFloat(
         initialValue = 0f, targetValue = 2 * PI.toFloat(),
         animationSpec = infiniteRepeatable(animation = tween(25000, easing = LinearEasing), repeatMode = RepeatMode.Restart), label = "angle"
     )
 
-    // Animasi Denyut (Pulsing) Ukuran
+
     val pulseScale by infiniteTransition.animateFloat(
         initialValue = 1f, targetValue = 1.2f,
         animationSpec = infiniteRepeatable(animation = tween(8000, easing = FastOutSlowInEasing), repeatMode = RepeatMode.Reverse), label = "pulse"
@@ -87,22 +87,20 @@ fun ElegantLightBokeh() {
         val width = size.width
         val height = size.height
 
-        // --- BOLA CAHAYA 1 (Ungu Utama - Kiri Atas) ---
-        // Bergerak orbit pelan
+
         val centerX1 = width * 0.3f + cos(angle) * 50f
         val centerY1 = height * 0.3f + sin(angle) * 100f
 
-        // Menggunakan Radial Gradient agar pinggirannya pudar (glow effect)
+
         val brush1 = Brush.radialGradient(
             colors = listOf(PurplePrimary.copy(alpha = 0.25f), Color.Transparent),
             center = Offset(centerX1, centerY1),
-            radius = 500f * pulseScale // Ukuran ikut berdenyut
+            radius = 500f * pulseScale
         )
         drawCircle(brush = brush1, center = Offset(centerX1, centerY1), radius = 500f * pulseScale)
 
 
-        // --- BOLA CAHAYA 2 (Aksen Pink/Tertiary - Kanan Bawah) ---
-        // Bergerak orbit arah berlawanan
+
         val centerX2 = width * 0.7f + cos(angle + PI.toFloat()) * 80f
         val centerY2 = height * 0.7f + sin(angle + PI.toFloat()) * 60f
 
@@ -113,8 +111,7 @@ fun ElegantLightBokeh() {
         )
         drawCircle(brush = brush2, center = Offset(centerX2, centerY2), radius = 400f * pulseScale)
 
-        // --- BOLA CAHAYA 3 (Putih Terang - Tengah) ---
-        // Bergerak naik turun pelan
+
         val centerY3 = height * 0.5f + sin(angle * 2) * 40f
         val brush3 = Brush.radialGradient(
             colors = listOf(Color.White.copy(alpha = 0.4f), Color.Transparent),
@@ -126,19 +123,18 @@ fun ElegantLightBokeh() {
 }
 
 
-// --- BACKGROUND UTAMA (GRADASI + BOKEH) ---
 @Composable
 fun AnimatedElegantBackground(
     isDarkTheme: Boolean,
     content: @Composable () -> Unit
 ) {
     if (isDarkTheme) {
-        // Mode Gelap: Polos Elegan
+
         Surface(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
             content()
         }
     } else {
-        // Mode Terang: Gradasi Halus + Efek Bokeh Cahaya
+
         val infiniteTransition = rememberInfiniteTransition(label = "bgAnim")
         val color1 by infiniteTransition.animateColor(
             initialValue = GradientStart, targetValue = GradientEnd,
@@ -150,13 +146,13 @@ fun AnimatedElegantBackground(
         )
 
         Box(modifier = Modifier.fillMaxSize().background(Brush.linearGradient(colors = listOf(color1, color2)))) {
-            // 1. Layer Cahaya Bokeh Bergerak
+
             ElegantLightBokeh()
 
-            // 2. Layer Putih Transparan Tipis (Penyatu)
+
             Box(modifier = Modifier.fillMaxSize().background(Color.White.copy(alpha = 0.2f)))
 
-            // 3. Konten Aplikasi
+
             content()
         }
     }

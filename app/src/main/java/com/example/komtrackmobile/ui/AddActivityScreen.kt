@@ -60,7 +60,6 @@ fun AddActivityScreen(onBack: () -> Unit) {
         }
     )
 
-    // TIME & DATE PICKER
     val calendar = Calendar.getInstance()
     val timePickerDialog = TimePickerDialog(
         context,
@@ -114,8 +113,7 @@ fun AddActivityScreen(onBack: () -> Unit) {
                             val token = tokenManager.getToken()
                             if (token != null) {
                                 try {
-                                    // PERBAIKAN DI SINI: Gunakan Named Arguments!
-                                    // Kita sebutkan nama variabelnya biar tidak tertukar posisinya.
+
                                     val req = KegiatanRequest(
                                         namaKegiatan = nama,
                                         deskripsi = deskripsi,

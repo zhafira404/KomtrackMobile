@@ -35,7 +35,7 @@ fun DetailAnnouncementScreen(id: Int, onBack: () -> Unit, onEditClick: () -> Uni
         if (token != null) {
             isAdmin = tokenManager.getRole() == "ROLE_ADMIN"
             try {
-                // Pastikan endpoint ini benar di ApiService (pakai Int)
+
                 pengumuman = RetrofitClient.instance.getAnnouncementDetail("Bearer $token", id)
             } catch (e: Exception) {
                 e.printStackTrace()

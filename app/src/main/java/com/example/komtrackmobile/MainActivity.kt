@@ -26,11 +26,11 @@ class MainActivity : ComponentActivity() {
         val themeManager = ThemeManager(applicationContext)
 
         setContent {
-            // State Tema (Default False = Mode Terang/Ungu)
+
             var isDarkTheme by remember { mutableStateOf(themeManager.isDarkMode()) }
 
             KomtrackMobileTheme(darkTheme = isDarkTheme) {
-                // --- KITA BUNGKUS DENGAN ANIMASI BACKGROUND DI SINI ---
+
                 AnimatedElegantBackground(isDarkTheme = isDarkTheme) {
 
                     val navController = rememberNavController()

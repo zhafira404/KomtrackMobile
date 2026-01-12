@@ -125,7 +125,7 @@ fun HomeScreen(
                     }
                 }
 
-                // --- [SEARCH BAR DITAMBAHKAN KEMBALI DI SINI] ---
+                // --- [SEARCH BAR] ---
                 item {
                     OutlinedTextField(
                         value = searchQuery,
@@ -139,7 +139,7 @@ fun HomeScreen(
                         singleLine = true
                     )
                 }
-                // ------------------------------------------------
+
 
                 if (!viewModel.isAdmin) {
                     item { PoinCard(viewModel.totalPoin) }

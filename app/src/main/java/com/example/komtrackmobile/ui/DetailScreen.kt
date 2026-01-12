@@ -105,7 +105,7 @@ fun DetailScreen(
         )
     }
 
-    // 2. DIALOG HAPUS (DIPERBAIKI)
+    // 2. DIALOG HAPUS
     if (showDeleteDialog) {
         AlertDialog(
             onDismissRequest = { showDeleteDialog = false },

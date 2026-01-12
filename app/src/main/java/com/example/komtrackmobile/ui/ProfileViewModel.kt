@@ -44,7 +44,7 @@ class ProfileViewModel(application: Application) : AndroidViewModel(application)
         onSuccess()
     }
 
-    // --- LOGIC HAPUS AKUN YANG DIPERBAIKI ---
+    // --- LOGIC HAPUS AKUN---
     fun deleteAccount(onSuccess: () -> Unit) {
         viewModelScope.launch {
             isLoading = true

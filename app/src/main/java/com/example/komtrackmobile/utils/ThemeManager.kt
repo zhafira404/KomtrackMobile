@@ -6,7 +6,7 @@ import android.content.SharedPreferences
 class ThemeManager(context: Context) {
     private val prefs: SharedPreferences = context.getSharedPreferences("app_settings", Context.MODE_PRIVATE)
 
-    // Defaultnya FALSE (Mode Terang) kalau belum pernah disetting
+
     fun isDarkMode(): Boolean {
         return prefs.getBoolean("is_dark_mode", false)
     }
